@@ -77,21 +77,42 @@ extensions/multilang.json  Multi-Lang (MovieBox) — kept for later, NOT listed 
 }
 ```
 
-`label` must be one of the app's sources (`Multi-Lang`, `Jap.`, `Eng.`, `Ind.`) so the existing
-source/server UI keeps working unchanged. `servers[]` is ordered and becomes `Server 1…N`.
-`config.defaultServer` selects the server used when the watch page opens. `config.forceAudio`
-pins the audio language for a source (Jap. → `SUB`, Eng. → `DUB`). `config.seasonMapping: "anizip"`
-marks a source whose lookups must go through AniZip (see below).
+`label` is any short source name. The app ships ordering and flags for `Multi-Lang`, `Jap.`,
+`Eng.` and `Ind.`; those appear first (in that order) and any other label you define appears after
+them with a generic badge. You can add, remove or rename sources freely — the app routes a source
+by its **`engine`**, not by its label. `servers[]` is ordered and becomes `Server 1…N`; add or
+remove entries to change the list. `config.defaultServer` selects the server used when the watch
+page opens, and `config.forceAudio` pins the audio language (Jap. → `SUB`, Eng. → `DUB`).
+`config.seasonMapping: "anizip"` marks a source whose lookups must go through AniZip (see below).
+
+### Engines
+
+| `engine` | Resolver family | Typical source |
+| --- | --- | --- |
+| `server-list` | generic page servers (`inline-hls` / `megavid` / `megaplay` / `sniffer`) | Jap. / Eng. |
+| `animesalt` | AnimeSalt (ravok / abyss multi-language) | Ind. |
+| `moviebox` | MovieBox multi-audio API | Multi-Lang |
+
+### Choosing defaults, adding & removing things
+
+* **Default server** — set `config.defaultServer` to a server `name`. Any server can be the
+  default. A server may also carry `"default": true` as a fallback. An unknown name falls back to
+  the first server in `servers[]`.
+* **Default language / source** — set `"defaultSource": "Eng."` on the extension, or `"default":
+  true` on one source. It is used only when the user has not chosen a source themselves.
+* **Add or remove a server** — add or remove entries in a source's `servers[]` (max 40 per source).
+* **Add or remove a language** — add or remove entries in the extension's `sources[]`, giving each
+  new source a `label`, an `engine` and its `servers[]`.
 
 ### Resolver types
 
 | `resolver.type` | Parameters | Used by |
 | --- | --- | --- |
 | `animesalt` | none (source `config.baseUrl` supplies the site) | Ind. S1–S3 |
-| `inline-hls` | `page` template | Jap./Eng. S1 |
-| `megavid` | `page` template | Jap./Eng. S2 |
-| `megaplay` | `anilistId`, `malId`, `episode`, `subOrDub` | Jap./Eng. S3 |
-| `sniffer` | `page` template | Jap./Eng. S4–S6, generic fallback |
+| `inline-hls` | `page` template | Jap./Eng. S3 |
+| `megavid` | `page` template | Jap./Eng. S5 |
+| `megaplay` | `anilistId`, `malId`, `episode`, `subOrDub` | Jap./Eng. S1 |
+| `sniffer` | `page` template | Jap./Eng. S2, S4, S6, generic fallback |
 | `moviebox` | none (source `config.api` supplies the endpoint) | Multi-Lang (not shipped yet) |
 | `direct` | `url` template | any direct HLS/MP4 |
 

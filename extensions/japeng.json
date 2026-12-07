@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "japeng",
   "name": "Jap./Eng.",
-  "version": 1,
+  "version": 2,
   "description": "Japanese sub and English dub sources across six servers.",
   "sources": [
     {
@@ -11,27 +11,11 @@
       "config": {
         "subOrDub": "sub",
         "forceAudio": "SUB",
-        "defaultServer": "Server 2"
+        "defaultServer": "Server 1"
       },
       "servers": [
         {
           "name": "Server 1",
-          "resolver": {
-            "type": "inline-hls",
-            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://ani.api-webs.com/"
-        },
-        {
-          "name": "Server 2",
-          "resolver": {
-            "type": "megavid",
-            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://megavid.buzz/"
-        },
-        {
-          "name": "Server 3",
           "resolver": {
             "type": "megaplay",
             "anilistId": "{anilistId}",
@@ -40,6 +24,22 @@
             "subOrDub": "{subOrDub}"
           },
           "referer": "https://megaplay.buzz/"
+        },
+        {
+          "name": "Server 2",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        },
+        {
+          "name": "Server 3",
+          "resolver": {
+            "type": "inline-hls",
+            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://ani.api-webs.com/"
         },
         {
           "name": "Server 4",
@@ -52,10 +52,10 @@
         {
           "name": "Server 5",
           "resolver": {
-            "type": "sniffer",
-            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+            "type": "megavid",
+            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
           },
-          "referer": "https://vidnest.fun/"
+          "referer": "https://megavid.buzz/"
         },
         {
           "name": "Server 6",
@@ -73,27 +73,11 @@
       "config": {
         "subOrDub": "dub",
         "forceAudio": "DUB",
-        "defaultServer": "Server 2"
+        "defaultServer": "Server 1"
       },
       "servers": [
         {
           "name": "Server 1",
-          "resolver": {
-            "type": "inline-hls",
-            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://ani.api-webs.com/"
-        },
-        {
-          "name": "Server 2",
-          "resolver": {
-            "type": "megavid",
-            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://megavid.buzz/"
-        },
-        {
-          "name": "Server 3",
           "resolver": {
             "type": "megaplay",
             "anilistId": "{anilistId}",
@@ -102,6 +86,22 @@
             "subOrDub": "{subOrDub}"
           },
           "referer": "https://megaplay.buzz/"
+        },
+        {
+          "name": "Server 2",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        },
+        {
+          "name": "Server 3",
+          "resolver": {
+            "type": "inline-hls",
+            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://ani.api-webs.com/"
         },
         {
           "name": "Server 4",
@@ -114,10 +114,10 @@
         {
           "name": "Server 5",
           "resolver": {
-            "type": "sniffer",
-            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+            "type": "megavid",
+            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
           },
-          "referer": "https://vidnest.fun/"
+          "referer": "https://megavid.buzz/"
         },
         {
           "name": "Server 6",

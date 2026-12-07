@@ -2,7 +2,7 @@
   "schema": 1,
   "name": "AniLove Extensions",
   "description": "Official AniLove provider definitions.",
-  "updatedAt": "2026-12-07T18:31:16.828Z",
+  "updatedAt": "2026-12-07T21:55:54.665Z",
   "extensions": [
     {
       "id": "animesalt",
@@ -12,10 +12,10 @@
     },
     {
       "id": "japeng",
-      "version": 1,
+      "version": 2,
       "file": "extensions/japeng.json",
-      "sha256": "b4ebea71ef27e5a7aebc22e23c751d7161fe7961265fb38728c53e6e54b59cce"
+      "sha256": "e1d578738da81fb8d45916e90bf74fda33fbf16a2186f35cb41ea52d3100880e"
     }
   ],
-  "signature": "GnJqVY16nuuyU5hxZmQDefWG+XKWqh8rGBzCVh/OjcCnstDl3MGBIwO5uSvMB05yFPMRwdmOItSPk+Um1IxYqQ=="
+  "signature": "OMWNS3aptrGoiSBwV/+zEDUrVa8Qq9NSR1/WzbcrVOQzzJoIhtAOZiW84GVjnKhPXSrE5baHzcXLYA7wa+FGTQ=="
 }
