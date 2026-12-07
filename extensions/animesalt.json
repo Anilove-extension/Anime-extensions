@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "animesalt",
+  "name": "AnimeSalt",
+  "version": 1,
+  "description": "Hindi, Tamil, Telugu, English and Japanese multi-audio streams.",
+  "sources": [
+    {
+      "label": "Ind.",
+      "engine": "animesalt",
+      "config": {
+        "baseUrl": "https://animesalt.cx",
+        "referer": "https://animesalt.cx/",
+        "defaultServer": "Server 2",
+        "seasonMapping": "anizip"
+      },
+      "servers": [
+        {
+          "name": "Server 1",
+          "provider": "MyStream",
+          "matchInfo": "MyStream",
+          "resolver": { "type": "animesalt" },
+          "referer": "https://ravok.buzz/"
+        },
+        {
+          "name": "Server 2",
+          "provider": "Abyss",
+          "matchInfo": "Abyss",
+          "resolver": { "type": "animesalt" },
+          "referer": "https://abysscdn.com/"
+        },
+        {
+          "name": "Server 3",
+          "provider": "Auto",
+          "matchInfo": "*",
+          "resolver": { "type": "animesalt" },
+          "referer": "https://animesalt.cx/"
+        }
+      ]
+    }
+  ]
+}

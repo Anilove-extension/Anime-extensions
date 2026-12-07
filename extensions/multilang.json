@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "multilang",
+  "name": "Multi-Lang (MovieBox)",
+  "version": 1,
+  "description": "MovieBox multi-audio catalogue.",
+  "sources": [
+    {
+      "label": "Multi-Lang",
+      "engine": "moviebox",
+      "config": {
+        "api": "https://moviebox-api-mklm.onrender.com/api/stream-all-languages",
+        "defaultServer": "Server 1"
+      },
+      "servers": [
+        {
+          "name": "Server 1",
+          "resolver": { "type": "moviebox" },
+          "referer": "https://netfilm.world/"
+        }
+      ]
+    }
+  ]
+}

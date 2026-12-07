@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "id": "japeng",
+  "name": "Jap./Eng.",
+  "version": 1,
+  "description": "Japanese sub and English dub sources across six servers.",
+  "sources": [
+    {
+      "label": "Jap.",
+      "engine": "server-list",
+      "config": {
+        "subOrDub": "sub",
+        "forceAudio": "SUB",
+        "defaultServer": "Server 2"
+      },
+      "servers": [
+        {
+          "name": "Server 1",
+          "resolver": {
+            "type": "inline-hls",
+            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://ani.api-webs.com/"
+        },
+        {
+          "name": "Server 2",
+          "resolver": {
+            "type": "megavid",
+            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://megavid.buzz/"
+        },
+        {
+          "name": "Server 3",
+          "resolver": {
+            "type": "megaplay",
+            "anilistId": "{anilistId}",
+            "malId": "{malId}",
+            "episode": "{episode}",
+            "subOrDub": "{subOrDub}"
+          },
+          "referer": "https://megaplay.buzz/"
+        },
+        {
+          "name": "Server 4",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://tryembed.us.cc/embed/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://tryembed.us.cc/"
+        },
+        {
+          "name": "Server 5",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        },
+        {
+          "name": "Server 6",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/animepahe/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        }
+      ]
+    },
+    {
+      "label": "Eng.",
+      "engine": "server-list",
+      "config": {
+        "subOrDub": "dub",
+        "forceAudio": "DUB",
+        "defaultServer": "Server 2"
+      },
+      "servers": [
+        {
+          "name": "Server 1",
+          "resolver": {
+            "type": "inline-hls",
+            "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://ani.api-webs.com/"
+        },
+        {
+          "name": "Server 2",
+          "resolver": {
+            "type": "megavid",
+            "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://megavid.buzz/"
+        },
+        {
+          "name": "Server 3",
+          "resolver": {
+            "type": "megaplay",
+            "anilistId": "{anilistId}",
+            "malId": "{malId}",
+            "episode": "{episode}",
+            "subOrDub": "{subOrDub}"
+          },
+          "referer": "https://megaplay.buzz/"
+        },
+        {
+          "name": "Server 4",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://tryembed.us.cc/embed/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://tryembed.us.cc/"
+        },
+        {
+          "name": "Server 5",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/anime/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        },
+        {
+          "name": "Server 6",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://vidnest.fun/animepahe/{anilistId}/{episode}/{subOrDub}"
+          },
+          "referer": "https://vidnest.fun/"
+        }
+      ]
+    }
+  ]
+}
