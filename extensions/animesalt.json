@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "animesalt",
   "name": "AnimeSalt",
-  "version": 1,
-  "description": "Hindi, Tamil, Telugu, English and Japanese multi-audio streams.",
+  "version": 2,
+  "description": "Hindi, Tamil, Telugu, English and Japanese streams. Server 1 is an embed player (PlayAPI); the rest are scraped AnimeSalt players.",
   "sources": [
     {
       "label": "Ind.",
@@ -11,26 +11,35 @@
       "config": {
         "baseUrl": "https://animesalt.cx",
         "referer": "https://animesalt.cx/",
-        "defaultServer": "Server 2",
+        "defaultServer": "Server 1",
         "seasonMapping": "anizip"
       },
       "servers": [
         {
           "name": "Server 1",
+          "provider": "PlayAPI",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=acdn&audio={subOrDub}"
+          },
+          "referer": "https://anime.playapi.cyou/"
+        },
+        {
+          "name": "Server 2",
           "provider": "MyStream",
           "matchInfo": "MyStream",
           "resolver": { "type": "animesalt" },
           "referer": "https://ravok.buzz/"
         },
         {
-          "name": "Server 2",
+          "name": "Server 3",
           "provider": "Abyss",
           "matchInfo": "Abyss",
           "resolver": { "type": "animesalt" },
           "referer": "https://abysscdn.com/"
         },
         {
-          "name": "Server 3",
+          "name": "Server 4",
           "provider": "Auto",
           "matchInfo": "*",
           "resolver": { "type": "animesalt" },

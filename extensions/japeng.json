@@ -2,8 +2,8 @@
   "schema": 1,
   "id": "japeng",
   "name": "Jap./Eng.",
-  "version": 2,
-  "description": "Japanese sub and English dub sources across six servers.",
+  "version": 3,
+  "description": "Japanese sub and English dub sources across seven servers (MegaPlay, VidNest, PlayAPI, AniApiWebs, TryEmbed, MegaVid).",
   "sources": [
     {
       "label": "Jap.",
@@ -36,13 +36,29 @@
         {
           "name": "Server 3",
           "resolver": {
+            "type": "sniffer",
+            "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}"
+          },
+          "referer": "https://anime.playapi.cyou/"
+        },
+        {
+          "name": "Server 4",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=flixcloud&audio={subOrDub}"
+          },
+          "referer": "https://anime.playapi.cyou/"
+        },
+        {
+          "name": "Server 5",
+          "resolver": {
             "type": "inline-hls",
             "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
           },
           "referer": "https://ani.api-webs.com/"
         },
         {
-          "name": "Server 4",
+          "name": "Server 6",
           "resolver": {
             "type": "sniffer",
             "page": "https://tryembed.us.cc/embed/anime/{anilistId}/{episode}/{subOrDub}"
@@ -50,20 +66,12 @@
           "referer": "https://tryembed.us.cc/"
         },
         {
-          "name": "Server 5",
+          "name": "Server 7",
           "resolver": {
             "type": "megavid",
             "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
           },
           "referer": "https://megavid.buzz/"
-        },
-        {
-          "name": "Server 6",
-          "resolver": {
-            "type": "sniffer",
-            "page": "https://vidnest.fun/animepahe/{anilistId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://vidnest.fun/"
         }
       ]
     },
@@ -98,13 +106,29 @@
         {
           "name": "Server 3",
           "resolver": {
+            "type": "sniffer",
+            "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}"
+          },
+          "referer": "https://anime.playapi.cyou/"
+        },
+        {
+          "name": "Server 4",
+          "resolver": {
+            "type": "sniffer",
+            "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=flixcloud&audio={subOrDub}"
+          },
+          "referer": "https://anime.playapi.cyou/"
+        },
+        {
+          "name": "Server 5",
+          "resolver": {
             "type": "inline-hls",
             "page": "https://ani.api-webs.com/simple/mal/{malId}/{episode}/{subOrDub}"
           },
           "referer": "https://ani.api-webs.com/"
         },
         {
-          "name": "Server 4",
+          "name": "Server 6",
           "resolver": {
             "type": "sniffer",
             "page": "https://tryembed.us.cc/embed/anime/{anilistId}/{episode}/{subOrDub}"
@@ -112,20 +136,12 @@
           "referer": "https://tryembed.us.cc/"
         },
         {
-          "name": "Server 5",
+          "name": "Server 7",
           "resolver": {
             "type": "megavid",
             "page": "https://megavid.buzz/mal/{malId}/{episode}/{subOrDub}"
           },
           "referer": "https://megavid.buzz/"
-        },
-        {
-          "name": "Server 6",
-          "resolver": {
-            "type": "sniffer",
-            "page": "https://vidnest.fun/animepahe/{anilistId}/{episode}/{subOrDub}"
-          },
-          "referer": "https://vidnest.fun/"
         }
       ]
     }
