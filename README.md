@@ -11,11 +11,16 @@ cannot be added by mistake.
 
 ```
 index.json                 signed repo manifest
-extensions/animesalt.json  Ind. (AnimeSalt: ravok + abyss multi-language)
-extensions/japeng.json     Jap. / Eng. (six servers)
+extensions/animesalt.json  Ind. (PlayAPI embed + scraped AnimeSalt: MyStream / Abyss / Auto)
+extensions/japeng.json     Jap. / Eng. (seven servers, incl. two PlayAPI embeds)
 
 extensions/multilang.json  Multi-Lang (MovieBox) — kept for later, NOT listed in index.json yet
+CAPABILITIES.md            full guide to what this repo can change without an app update
 ```
+
+> Read **[CAPABILITIES.md](CAPABILITIES.md)** for the complete picture (adding languages, renaming
+> and re-ordering servers, injecting iframe/embed players, defaults, and what does or does not need
+> an app release).
 
 > **Multi-Lang is intentionally not shipped yet.** The file is present so it is ready to publish,
 > but it is deliberately left out of `index.json` until the MovieBox engine works in the app as
@@ -103,18 +108,28 @@ page opens, and `config.forceAudio` pins the audio language (Jap. → `SUB`, Eng
 * **Add or remove a server** — add or remove entries in a source's `servers[]` (max 40 per source).
 * **Add or remove a language** — add or remove entries in the extension's `sources[]`, giving each
   new source a `label`, an `engine` and its `servers[]`.
+* **Flag** — set `"emoji": "🇪🇸"` on a source to choose the flag shown next to it in the LANG
+  dropdown (AniLove 1.9.19+; older builds show a generic badge for unknown labels).
+* **Add an embed/iframe player** — add a server with `"resolver": { "type": "sniffer", "page": "…" }`
+  pointing at the embed URL. Works on any language, including `animesalt` (see §Resolver types).
 
 ### Resolver types
 
 | `resolver.type` | Parameters | Used by |
 | --- | --- | --- |
-| `animesalt` | none (source `config.baseUrl` supplies the site) | Ind. S1–S3 |
-| `inline-hls` | `page` template | Jap./Eng. S3 |
-| `megavid` | `page` template | Jap./Eng. S5 |
+| `animesalt` | none (source `config.baseUrl` supplies the site) | Ind. scrape slots |
+| `inline-hls` | `page` template | Jap./Eng. S5 |
+| `megavid` | `page` template | Jap./Eng. S7 |
 | `megaplay` | `anilistId`, `malId`, `episode`, `subOrDub` | Jap./Eng. S1 |
-| `sniffer` | `page` template | Jap./Eng. S2, S4, S6, generic fallback |
+| `sniffer` | `page` template | Jap./Eng. S2/S3/S4/S6, Ind. S1, generic embed/iframe players |
 | `moviebox` | none (source `config.api` supplies the endpoint) | Multi-Lang (not shipped yet) |
 | `direct` | `url` template | any direct HLS/MP4 |
+
+**Injected servers.** On an `animesalt` source, any server whose `resolver.type` is *not*
+`animesalt` is treated as an **injected** server: it is resolved straight from its own
+`resolver.page`/`url` template (exactly like a `server-list` server) and appears wherever its entry
+sits in `servers[]`. This is how Ind. Server 1 is the PlayAPI embed, ahead of the scraped players.
+`animesalt` scrape slots still use `matchInfo` to bind to the site's own players.
 
 Template placeholders: `{anilistId}`, `{malId}`, `{episode}`, `{season}`, `{subOrDub}`,
 `{language}`, `{resolution}`, `{title}`, `{base}`.
