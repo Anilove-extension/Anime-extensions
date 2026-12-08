@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "japeng",
   "name": "Jap./Eng.",
-  "version": 3,
+  "version": 4,
   "description": "Japanese sub and English dub sources across seven servers (MegaPlay, VidNest, PlayAPI, AniApiWebs, TryEmbed, MegaVid).",
   "sources": [
     {
@@ -36,7 +36,8 @@
         {
           "name": "Server 3",
           "resolver": {
-            "type": "sniffer",
+            "type": "playapi",
+            "server": "vidstream",
             "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}"
           },
           "referer": "https://anime.playapi.cyou/"
@@ -44,7 +45,8 @@
         {
           "name": "Server 4",
           "resolver": {
-            "type": "sniffer",
+            "type": "playapi",
+            "server": "flixcloud",
             "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=flixcloud&audio={subOrDub}"
           },
           "referer": "https://anime.playapi.cyou/"
@@ -106,7 +108,8 @@
         {
           "name": "Server 3",
           "resolver": {
-            "type": "sniffer",
+            "type": "playapi",
+            "server": "vidstream",
             "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}"
           },
           "referer": "https://anime.playapi.cyou/"
@@ -114,7 +117,8 @@
         {
           "name": "Server 4",
           "resolver": {
-            "type": "sniffer",
+            "type": "playapi",
+            "server": "flixcloud",
             "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=flixcloud&audio={subOrDub}"
           },
           "referer": "https://anime.playapi.cyou/"

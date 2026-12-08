@@ -94,7 +94,7 @@ page opens, and `config.forceAudio` pins the audio language (Jap. → `SUB`, Eng
 
 | `engine` | Resolver family | Typical source |
 | --- | --- | --- |
-| `server-list` | generic page servers (`inline-hls` / `megavid` / `megaplay` / `sniffer`) | Jap. / Eng. |
+| `server-list` | generic page servers (`inline-hls` / `megavid` / `megaplay` / `playapi` / `sniffer`) | Jap. / Eng. |
 | `animesalt` | AnimeSalt (ravok / abyss multi-language) | Ind. |
 | `moviebox` | MovieBox multi-audio API | Multi-Lang |
 
@@ -112,6 +112,9 @@ page opens, and `config.forceAudio` pins the audio language (Jap. → `SUB`, Eng
   dropdown (AniLove 1.9.19+; older builds show a generic badge for unknown labels).
 * **Add an embed/iframe player** — add a server with `"resolver": { "type": "sniffer", "page": "…" }`
   pointing at the embed URL. Works on any language, including `animesalt` (see §Resolver types).
+* **PlayAPI** — prefer `"resolver": { "type": "playapi", "server": "vidstream", "page": "…embed…" }`.
+  The app asks PlayAPI for the real stream and plays it directly (no embed, no Anime4K WebGPU
+  upscaling, no sniffing), so it starts instantly; `page` is only a fallback for WebView mode.
 
 ### Resolver types
 
@@ -121,7 +124,8 @@ page opens, and `config.forceAudio` pins the audio language (Jap. → `SUB`, Eng
 | `inline-hls` | `page` template | Jap./Eng. S5 |
 | `megavid` | `page` template | Jap./Eng. S7 |
 | `megaplay` | `anilistId`, `malId`, `episode`, `subOrDub` | Jap./Eng. S1 |
-| `sniffer` | `page` template | Jap./Eng. S2/S3/S4/S6, Ind. S1, generic embed/iframe players |
+| `playapi` | `server` (`vidstream`/`flixcloud`/`acdn`), optional `page` | Jap./Eng. S3/S4, Ind. S1 |
+| `sniffer` | `page` template | Jap./Eng. S2/S6, generic embed/iframe players |
 | `moviebox` | none (source `config.api` supplies the endpoint) | Multi-Lang (not shipped yet) |
 | `direct` | `url` template | any direct HLS/MP4 |
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "id": "animesalt",
   "name": "AnimeSalt",
-  "version": 2,
+  "version": 3,
   "description": "Hindi, Tamil, Telugu, English and Japanese streams. Server 1 is an embed player (PlayAPI); the rest are scraped AnimeSalt players.",
   "sources": [
     {
@@ -19,7 +19,8 @@
           "name": "Server 1",
           "provider": "PlayAPI",
           "resolver": {
-            "type": "sniffer",
+            "type": "playapi",
+            "server": "acdn",
             "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=acdn&audio={subOrDub}"
           },
           "referer": "https://anime.playapi.cyou/"

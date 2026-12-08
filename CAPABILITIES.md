@@ -105,6 +105,7 @@ Unknown names fall back to the first server.
 | `direct` | `url` template | A direct HLS/MP4 URL. |
 | `megavid` | `page` template | MegaVid extraction. |
 | `megaplay` | `anilistId`, `malId`, `episode`, `subOrDub` | MegaPlay (needs a per-episode Anikoto id lookup). |
+| `playapi` | `server` (`vidstream`/`flixcloud`/`acdn`), optional `page` | PlayAPI: asks its API for the real stream and plays it directly (no embed, no GPU upscaling). Falls back to `page` in WebView. |
 | `animesalt` | none (`config.baseUrl` supplies the site) | Scrapes an AnimeSalt episode page for its players. |
 | `moviebox` | none (`config.api` supplies the endpoint) | MovieBox multi-audio API. |
 
@@ -121,9 +122,22 @@ put the iframe's `src` in a `page` template:
 ```json
 { "name": "Server 3",
   "resolver": { "type": "sniffer",
-                "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}" },
-  "referer": "https://anime.playapi.cyou/" }
+                "page": "https://some-embed.example/embed?id={anilistId}&ep={episode}" },
+  "referer": "https://some-embed.example/" }
 ```
+
+> **PlayAPI specifically** — use `"type": "playapi"` with a `server` value instead. The app then
+> asks PlayAPI's API for the real stream and plays it directly, which is much faster than sniffing
+> the embed (and avoids the embed's on-by-default Anime4K WebGPU upscaling). Keep the `page` embed
+> URL as a fallback for WebView mode:
+>
+> ```json
+> { "name": "Server 3",
+>   "resolver": { "type": "playapi",
+>                 "server": "vidstream",
+>                 "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=vidstream&audio={subOrDub}" },
+>   "referer": "https://anime.playapi.cyou/" }
+> ```
 
 - On a **`server-list`** source (Jap. / Eng. / any new language) this is enough: add it to
   `servers[]` and it appears immediately. **No app update.** (See §7 for the exact example shipped.)
@@ -139,7 +153,7 @@ put the iframe's `src` in a `page` template:
   "config": { "baseUrl": "https://animesalt.cx", "defaultServer": "Server 1", "seasonMapping": "anizip" },
   "servers": [
     { "name": "Server 1",
-      "resolver": { "type": "sniffer",
+      "resolver": { "type": "playapi", "server": "acdn",
                     "page": "https://anime.playapi.cyou/embed?id={anilistId}&ep={episode}&server=acdn&audio={subOrDub}" },
       "referer": "https://anime.playapi.cyou/" },
     { "name": "Server 2", "matchInfo": "MyStream", "resolver": { "type": "animesalt" }, "referer": "https://ravok.buzz/" },
@@ -217,12 +231,12 @@ returns to the foreground), so a pushed change reaches users within minutes of o
 
 ## 10. Currently published (this repo)
 
-- `extensions/japeng.json` **v3** — `Jap.` and `Eng.`, seven servers each:
-  1. MegaPlay (megaplay) · 2. VidNest (sniffer) · 3. PlayAPI vidstream (sniffer) ·
-  4. PlayAPI flixcloud (sniffer) · 5. AniApiWebs (inline-hls) · 6. TryEmbed (sniffer) ·
+- `extensions/japeng.json` **v4** — `Jap.` and `Eng.`, seven servers each:
+  1. MegaPlay (megaplay) · 2. VidNest (sniffer) · 3. PlayAPI vidstream (playapi) ·
+  4. PlayAPI flixcloud (playapi) · 5. AniApiWebs (inline-hls) · 6. TryEmbed (sniffer) ·
   7. MegaVid (megavid). Default: **Server 1**.
-- `extensions/animesalt.json` **v2** — `Ind.`, four servers:
-  1. PlayAPI acdn (injected sniffer) · 2. MyStream (scrape) · 3. Abyss (scrape) ·
+- `extensions/animesalt.json` **v3** — `Ind.`, four servers:
+  1. PlayAPI acdn (injected playapi) · 2. MyStream (scrape) · 3. Abyss (scrape) ·
   4. Auto (scrape). Default: **Server 1**.
 - `extensions/multilang.json` — `Multi-Lang` (MovieBox), present but intentionally **not listed in
   `index.json`** until the MovieBox engine is reliable enough to ship.
